@@ -5,8 +5,8 @@ spin-induced multipole moments and electric/magnetic tidal deformabilities of
 neutron stars and quark stars, as presented in
 
 > H. Miyazono, K. Kyutoku, and K. Yagi,
-> *Universal Relations among Various Spin-induced Multipole Moments and Tidal Deformabilities of Neutron Stars*,
-> arXiv:XXXX.XXXXX
+> *Systematic Analysis of Universal Relations among Spin-Induced Multipole Moments and Tidal Deformabilities in Neutron Stars and Quark Stars*,
+> arXiv:XXXX.XXXXX.
 
 Everything is in a single machine-readable file, `data/fit_coefficients.csv`,
 so that the coefficients can be used without transcribing them from the paper.
@@ -23,37 +23,36 @@ ln y = a + b (ln x) + c (ln x)^2 + d (ln x)^3 + e (ln x)^4
 
 Eleven dimensionless quantities are used, giving 11 x 10 = 110 ordered pairs `(y, x)`.
 
-| name in CSV  | symbol                | meaning                                            |
-|--------------|-----------------------|----------------------------------------------------|
-| `lambda2bar` | $\bar\lambda_2$       | dimensionless electric tidal deformability, l = 2  |
-| `lambda3bar` | $\bar\lambda_3$       | dimensionless electric tidal deformability, l = 3  |
-| `lambda4bar` | $\bar\lambda_4$       | dimensionless electric tidal deformability, l = 4  |
-| `sigma2bar`  | $\bar\sigma_2$        | dimensionless magnetic tidal deformability, l = 2  |
-| `sigma3bar`  | $\bar\sigma_3$        | dimensionless magnetic tidal deformability, l = 3  |
-| `sigma4bar`  | $\bar\sigma_4$        | dimensionless magnetic tidal deformability, l = 4  |
-| `M2bar`      | $\bar M_2$            | dimensionless spin-induced mass quadrupole moment  |
-| `S3bar`      | $\bar S_3$            | dimensionless spin-induced current octupole moment |
-| `M4bar`      | $\bar M_4$            | dimensionless spin-induced mass hexadecapole moment|
-| `Ibar`       | $\bar I$              | dimensionless moment of inertia                    |
-| `C`          | $C = M_*/R_*$         | stellar compactness                                |
+| name in CSV  | symbol          | meaning                                                     |
+|--------------|-----------------|-------------------------------------------------------------|
+| `lambda2bar` | $\bar\lambda_2$ | dimensionless electric quadrupole tidal deformability       |
+| `lambda3bar` | $\bar\lambda_3$ | dimensionless electric octupole tidal deformability         |
+| `lambda4bar` | $\bar\lambda_4$ | dimensionless electric hexadecapole tidal deformability     |
+| `sigma2bar`  | $\bar\sigma_2$  | dimensionless magnetic quadrupole tidal deformability       |
+| `sigma3bar`  | $\bar\sigma_3$  | dimensionless magnetic octupole tidal deformability         |
+| `sigma4bar`  | $\bar\sigma_4$  | dimensionless magnetic hexadecapole tidal deformability     |
+| `M2bar`      | $\bar M_2$      | dimensionless spin-induced mass quadrupole moment           |
+| `S3bar`      | $\bar S_3$      | dimensionless spin-induced current octupole moment          |
+| `M4bar`      | $\bar M_4$      | dimensionless spin-induced mass hexadecapole moment         |
+| `Ibar`       | $\bar I$        | dimensionless moment of inertia                             |
+| `C`          | $C = M_*/R_*$   | stellar compactness (i.e., ratio of the mass to the radius) |
 
 The normalizations are those defined in the paper.
 
 ## Equation-of-state groups
 
-Three independent fits are provided for every pair:
+Three independent fits are provided for every pair: one to the four neutron-star
+equations of state (`NS`), one to the three quark-star equations of state (`QS`),
+and one to all seven equations of state together (`NS+QS`).
 
-| `group` | equations of state                        | stellar models |
-|---------|-------------------------------------------|----------------|
-| `NS`    | APR4, SLy4, LS220, Shen                   | 151            |
-| `QS`    | SQM1, SQM2, SQM3                          | 225            |
-| `NS+QS` | all seven above                           | 376            |
+| `group` | equations of state      |
+|---------|-------------------------|
+| `NS`    | APR4, SLy4, LS220, Shen |
+| `QS`    | SQM1, SQM2, SQM3        |
+| `NS+QS` | all seven above         |
 
-The `Gamma_e = 2` polytrope used in some figures of the paper is *not* included in
-any of these fits.
-
-Stellar models enter a fit only if all eleven quantities are positive and finite and
-if $\bar\lambda_2 \le 3000$, $\bar\lambda_3 \le 10^8$, and $\bar M_4 > 0$.
+We used only stellar models for which all eleven quantities are positive
+and finite and $\bar\lambda_2 \le 3000$.
 
 ## Columns of `data/fit_coefficients.csv`
 
